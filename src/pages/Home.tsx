@@ -336,6 +336,20 @@ export default function Home() {
           },
         },
       );
+      // Loud CTA section reveal
+      gsap.from(".loud-cta-inner > *", {
+        y: 26,
+        opacity: 0,
+        duration: 0.65,
+        stagger: 0.09,
+        ease: "power3.out",
+        clearProps: "transform",
+        scrollTrigger: {
+          trigger: ".loud-cta",
+          start: "top 86%",
+          once: true,
+        },
+      });
     }, rootRef);
 
     return () => ctx.revert();
@@ -382,6 +396,28 @@ export default function Home() {
               />
             </a>
           </Reveal>
+        </div>
+      </section>
+      <section className="loud-cta" aria-labelledby="loud-cta-heading">
+        <div className="frame loud-cta-inner">
+          <div className="loud-eyebrow">
+            <span className="loud-sec">SEC. 04</span>
+            <span>NO COLD EMAILS, JUST HI</span>
+          </div>
+          <h2 className="loud-title" id="loud-cta-heading">
+            LET’S MAKE
+            <br />
+            <em>something</em> LOUD{" "}
+            <span className="loud-sparkle" aria-hidden="true">
+              ✦
+            </span>
+          </h2>
+          <div className="loud-actions">
+            <a className="loud-button" href={`mailto:${CONTACT.email}`}>
+              START THE CONVERSATION ↗
+            </a>
+            <span className="loud-badge">✦ REPLIES FAST ✦</span>
+          </div>
         </div>
       </section>
     </div>
