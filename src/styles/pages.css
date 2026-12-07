@@ -287,6 +287,37 @@
   text-decoration-thickness: 1px;
   text-underline-offset: 4px;
 }
+.interest-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+.interest-card {
+  border: 1px solid var(--rule);
+  border-top: 3px solid var(--ruby);
+  background: rgba(255, 253, 248, 0.72);
+  padding: 18px 20px;
+  transition:
+    transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.25s ease;
+}
+.interest-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 4px 4px 0 rgba(148, 28, 57, 0.14);
+}
+.interest-card .smalltype {
+  color: var(--ruby);
+}
+.interest-card h3 {
+  font-size: 1.28rem;
+  font-weight: 620;
+  margin: 6px 0 8px;
+}
+.interest-card p:not(.smalltype) {
+  color: var(--muted);
+  font-size: 0.94rem;
+  line-height: 1.55;
+}
 
 /* Journal articles read in a narrow measure, followed by a photographic contact sheet. */
 .journal-index > .eyebrow {
@@ -462,27 +493,80 @@ html:has(.photo-dialog[open]) {
 
 /* A compact letterhead keeps the actual address selectable and easy to copy. */
 .contact-page {
-  background: #f0e5e3;
+  background-color: #f2e8e6;
+  background-image:
+    radial-gradient(
+      ellipse at 85% 18%,
+      rgba(244, 168, 184, 0.3) 0%,
+      transparent 48%
+    ),
+    linear-gradient(to right, rgba(148, 28, 57, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 28, 57, 0.045) 1px, transparent 1px);
+  background-size:
+    100% 100%,
+    38px 38px,
+    38px 38px;
 }
 .correspondence {
   min-height: calc(100svh - var(--header-height) - 110px);
 }
+.contact-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(260px, 0.75fr);
+  gap: clamp(24px, 3.5vw, 48px);
+  align-items: start;
+}
 .contact-card,
 .socials {
-  max-width: 880px;
+  max-width: 100%;
 }
 .contact-card {
   position: relative;
   background: var(--paper);
-  border-top: 3px solid var(--ruby);
-  padding: clamp(21px, 3.7vw, 53px);
-  box-shadow: 0 1px 0 #bca8ab;
+  border: 1px solid var(--ink);
+  border-top: 4px solid var(--ruby);
+  padding: clamp(24px, 3.5vw, 48px);
+  box-shadow: 6px 6px 0 rgba(148, 28, 57, 0.16);
   transition:
     box-shadow 0.3s ease,
     transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .contact-card:hover {
-  box-shadow: 0 10px 28px rgba(116, 21, 44, 0.09);
+  box-shadow: 8px 8px 0 rgba(148, 28, 57, 0.22);
+}
+.contact-aside {
+  background: rgba(255, 253, 248, 0.9);
+  border: 1px solid var(--ink);
+  padding: clamp(20px, 2.5vw, 30px);
+  box-shadow: 4px 4px 0 rgba(34, 30, 30, 0.1);
+}
+.contact-status-pill {
+  display: inline-flex;
+  align-items: center;
+  background: var(--ruby);
+  color: #fff8ed;
+  font: 600 0.68rem/1 var(--mono);
+  letter-spacing: 0.12em;
+  padding: 6px 10px;
+  margin-bottom: 18px;
+}
+.contact-meta {
+  margin: 0;
+}
+.contact-meta > div {
+  padding: 11px 0;
+  border-top: 1px solid var(--rule);
+}
+.contact-meta dt {
+  font: 500 0.68rem/1.4 var(--mono);
+  letter-spacing: 0.1em;
+  color: var(--muted);
+  margin-bottom: 3px;
+}
+.contact-meta dd {
+  font-size: 0.92rem;
+  font-weight: 550;
+  color: var(--ink);
 }
 .contact-top {
   display: flex;
@@ -506,10 +590,10 @@ html:has(.photo-dialog[open]) {
 }
 .email {
   display: inline-block;
-  font-size: clamp(1.45rem, 4.5vw, 4.25rem);
+  font-size: clamp(1.15rem, 2.75vw, 2.85rem);
   font-weight: 600;
   line-height: 1.25;
-  letter-spacing: -0.06em;
+  letter-spacing: -0.045em;
   overflow-wrap: anywhere;
 }
 .contact-actions {
@@ -550,6 +634,14 @@ html:has(.photo-dialog[open]) {
   text-underline-offset: 4px;
 }
 
+@media (max-width: 900px) {
+  .contact-layout {
+    grid-template-columns: 1fr;
+  }
+  .interest-grid {
+    grid-template-columns: 1fr;
+  }
+}
 @media (max-width: 760px) {
   .filter-bar {
     display: block;

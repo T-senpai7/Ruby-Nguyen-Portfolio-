@@ -19,11 +19,12 @@ export default function Contact() {
         duration: 0.65,
       })
         .from(
-          ".contact-card",
+          ".contact-card, .contact-aside",
           {
             y: 28,
             opacity: 0,
             duration: 0.7,
+            stagger: 0.1,
             clearProps: "transform",
           },
           "-=0.4",
@@ -59,34 +60,55 @@ export default function Contact() {
         <h1 className="page-title">
           Get in <em>touch</em>
         </h1>
-        <div className="contact-card">
-          <div className="contact-top">
-            <p>{BIO.fullName}</p>
-            <RubyMark />
+        <div className="contact-layout">
+          <div className="contact-main">
+            <div className="contact-card">
+              <div className="contact-top">
+                <p>{BIO.fullName}</p>
+                <RubyMark />
+              </div>
+              <p className="eyebrow">Email</p>
+              <a className="email" href={`mailto:${CONTACT.email}`}>
+                {CONTACT.email}
+              </a>
+              <div className="contact-actions">
+                <a className="button solid" href={`mailto:${CONTACT.email}`}>
+                  Write an email
+                </a>
+                <button className="text-link" type="button" onClick={copy}>
+                  Copy address
+                </button>
+              </div>
+              <p aria-live="polite" className="copy-status">
+                {message}
+              </p>
+            </div>
+            <div className="socials">
+              <a href={CONTACT.instagram} rel="noreferrer" target="_blank">
+                Instagram <span>@pink_ruby0402 ↗</span>
+              </a>
+              <a href={CONTACT.facebook} rel="noreferrer" target="_blank">
+                Facebook <span>Ngoc Nguyen ↗</span>
+              </a>
+            </div>
           </div>
-          <p className="eyebrow">Email</p>
-          <a className="email" href={`mailto:${CONTACT.email}`}>
-            {CONTACT.email}
-          </a>
-          <div className="contact-actions">
-            <a className="button solid" href={`mailto:${CONTACT.email}`}>
-              Write an email
-            </a>
-            <button className="text-link" type="button" onClick={copy}>
-              Copy address
-            </button>
-          </div>
-          <p aria-live="polite" className="copy-status">
-            {message}
-          </p>
-        </div>
-        <div className="socials">
-          <a href={CONTACT.instagram} rel="noreferrer" target="_blank">
-            Instagram <span>@pink_ruby0402</span>
-          </a>
-          <a href={CONTACT.facebook} rel="noreferrer" target="_blank">
-            Facebook <span>Ngoc Nguyen</span>
-          </a>
+          <aside className="contact-aside" aria-label="Availability details">
+            <span className="contact-status-pill">✦ OPEN FOR COLLABS</span>
+            <dl className="contact-meta">
+              <div>
+                <dt>BASED IN</dt>
+                <dd>Melbourne / Ho Chi Minh City</dd>
+              </div>
+              <div>
+                <dt>STUDYING</dt>
+                <dd>Professional Communications, RMIT</dd>
+              </div>
+              <div>
+                <dt>RESPONSE TIME</dt>
+                <dd>Usually within 24 hours</dd>
+              </div>
+            </dl>
+          </aside>
         </div>
       </section>
     </div>

@@ -179,16 +179,17 @@ figcaption {
   white-space: nowrap;
 }
 .ruby-mark {
-  width: 32px;
+  width: 42px;
   height: auto;
   aspect-ratio: 1;
   object-fit: contain;
   mix-blend-mode: multiply;
   flex: none;
+  transform: translateY(-2px);
   transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .wordmark:hover .ruby-mark {
-  transform: rotate(-10deg) scale(1.08);
+  transform: translateY(-2px) rotate(-10deg) scale(1.08);
 }
 .wordmark-tag {
   font: 500 0.65rem/1 var(--mono);
@@ -557,7 +558,7 @@ figcaption {
     display: none;
   }
   .ruby-mark {
-    width: 25px;
+    width: 34px;
   }
   .nav-contact {
     min-height: 44px;
@@ -647,7 +648,7 @@ figcaption {
     font-size: 1.04rem;
   }
   .ruby-mark {
-    width: 22px;
+    width: 28px;
   }
   .nav-contact {
     white-space: nowrap;

@@ -1,5 +1,12 @@
 import { useEffect, useRef } from "react";
-import { BIO, EDUCATION, IMAGES, PROJECTS, TOOLBOX } from "../data/content";
+import {
+  BIO,
+  EDUCATION,
+  IMAGES,
+  INTERESTS,
+  PROJECTS,
+  TOOLBOX,
+} from "../data/content";
 import { gsap, prefersReducedMotion } from "../utils/gsap";
 
 export default function About() {
@@ -51,7 +58,7 @@ export default function About() {
       gsap.utils.toArray<HTMLElement>(".resume-section").forEach((section) => {
         const heading = section.querySelector("h2");
         const items = section.querySelectorAll(
-          ".profile-role, .school, .tool-row",
+          ".profile-role, .school, .tool-row, .interest-card",
         );
 
         if (heading) {
@@ -89,6 +96,14 @@ export default function About() {
     return () => ctx.revert();
   }, []);
 
+  const scrollToInterests = () => {
+    document
+      .getElementById("my-interests")
+      ?.scrollIntoView({
+        behavior: prefersReducedMotion() ? "auto" : "smooth",
+      });
+  };
+
   return (
     <article className="frame inner-page about-page" ref={rootRef}>
       <div className="bio-grid">
@@ -107,22 +122,16 @@ export default function About() {
             <a className="text-link" href="#/contact">
               Get in touch
             </a>
-            <a
-              className="text-link"
-              href="https://vohongngocnguyen.wixsite.com/creativeporfolio"
-              target="_blank"
-              rel="noreferrer"
-            >
+            <a className="text-link" href="#/projects">
               Creative folio
             </a>
-            <a
+            <button
+              type="button"
               className="text-link"
-              href="https://s3974783.wixsite.com/learning-journey/my-interest"
-              target="_blank"
-              rel="noreferrer"
+              onClick={scrollToInterests}
             >
               My interests
-            </a>
+            </button>
           </div>
         </div>
       </div>
@@ -167,6 +176,18 @@ export default function About() {
             <div className="tool-row" key={group.group}>
               <strong>{group.group}</strong>
               <p>{group.items.join(" · ")}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+      <section className="resume-section" id="my-interests">
+        <h2>My interests</h2>
+        <div className="interest-grid">
+          {INTERESTS.map((item) => (
+            <div className="interest-card" key={item.title}>
+              <p className="smalltype">{item.tag}</p>
+              <h3>{item.title}</h3>
+              <p>{item.note}</p>
             </div>
           ))}
         </div>

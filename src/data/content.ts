@@ -67,10 +67,6 @@ export const PROJECTS: Project[] = [
       "I baked with two other team members and filmed the process. Our recap became the bake sale’s most-viewed video.",
       "After the fundraiser, the team donated $1,050 each to ANTAR and a GoFundMe campaign and set aside $158 for the next class.",
     ],
-    link: {
-      label: "Explore the festival",
-      url: "https://vohongngocnguyen.wixsite.com/learning-journey/services-8",
-    },
   },
   {
     slug: "artists-for-kids-culture",
@@ -121,10 +117,6 @@ export const PROJECTS: Project[] = [
       "“Ways to practice self-compassion in the new year” received 2.4K views, 72 likes and 8 shares.",
       "As part of the intern team, I helped coordinate writing and artwork for The Ramona Anthology 2026.",
     ],
-    link: {
-      label: "Explore the magazine work",
-      url: "https://vohongngocnguyen.wixsite.com/learning-journey/ramona",
-    },
   },
   {
     slug: "creative-antarctica",
@@ -347,8 +339,28 @@ export const OPEN_TO = [
   { what: "Radio, podcast & hosting", note: "runsheet to on-mic" },
 ];
 
-export const ORIGINAL_SITE =
-  "https://vohongngocnguyen.wixsite.com/learning-journey";
+export const INTERESTS = [
+  {
+    tag: "Movement",
+    title: "Dancing & Performing Arts",
+    note: "A passion nurtured since kindergarten at Dong Nai Children’s House — exploring rhythm, stage presence and storytelling through movement.",
+  },
+  {
+    tag: "Audio",
+    title: "Community Radio & Hosting",
+    note: "Scripting, timing runsheets and going live on air — turning everyday social and cultural curiosity into engaging on-mic conversations.",
+  },
+  {
+    tag: "Visuals",
+    title: "Editorial & Photography",
+    note: "Capturing candid moments, zine layouts and visual narratives that connect creative language with resonant imagery.",
+  },
+  {
+    tag: "Culture",
+    title: "Live Events & Community",
+    note: "Working behind the scenes at film festivals, charity auctions and exhibitions to bring young storytellers and audiences together.",
+  },
+];
 
 /* ---------------------------------- */
 
