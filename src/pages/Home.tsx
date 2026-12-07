@@ -263,6 +263,55 @@ export default function Home() {
         },
       );
 
+      // Who is Ruby section reveal & Y2K CD parallax
+      gsap.from(".who-header, .who-quote, .who-card", {
+        y: 26,
+        opacity: 0,
+        duration: 0.7,
+        stagger: 0.1,
+        ease: "power3.out",
+        clearProps: "transform",
+        scrollTrigger: {
+          trigger: ".who-band",
+          start: "top 84%",
+          once: true,
+        },
+      });
+
+      gsap.to(".who-cd-1", {
+        rotation: 24,
+        y: -18,
+        ease: "none",
+        scrollTrigger: {
+          trigger: ".who-band",
+          start: "top bottom",
+          end: "bottom top",
+          scrub: true,
+        },
+      });
+
+      gsap.to(".who-cd-2", {
+        rotation: -20,
+        y: 22,
+        ease: "none",
+        scrollTrigger: {
+          trigger: ".who-band",
+          start: "top bottom",
+          end: "bottom top",
+          scrub: true,
+        },
+      });
+
+      gsap.to(".who-star", {
+        scale: 1.25,
+        opacity: 0.9,
+        duration: 1.8,
+        stagger: 0.35,
+        repeat: -1,
+        yoyo: true,
+        ease: "sine.inOut",
+      });
+
       // Selected Work reveals
       gsap.from(".selected-work .section-line", {
         y: 22,
@@ -378,6 +427,63 @@ export default function Home() {
   return (
     <div ref={rootRef}>
       <Cover />
+      <section className="who-band" aria-labelledby="who-heading">
+        <div className="who-bg" aria-hidden="true">
+          <div className="who-cd who-cd-1" />
+          <div className="who-cd who-cd-2" />
+          <div className="who-cd who-cd-3" />
+          <span className="who-star who-star-1">✦</span>
+          <span className="who-star who-star-2">✦</span>
+          <span className="who-star who-star-3">✧</span>
+          <span className="who-star who-star-4">✦</span>
+        </div>
+        <div className="frame who-inner">
+          <div className="who-header">
+            <div className="who-eyebrow">
+              <span className="who-sec">SEC. 01</span>
+              <span>THE SHORT VERSION</span>
+            </div>
+            <span className="who-stars-inline" aria-hidden="true">
+              ✦ ✦ ✦
+            </span>
+          </div>
+          <h2 className="who-title" id="who-heading">
+            Who is <em>Ruby?</em>
+          </h2>
+          <div className="who-grid">
+            <blockquote className="who-quote">
+              “I always seek new inspiration from my surroundings, flexibly deal
+              with pressure, and focus on understanding my{" "}
+              <mark className="who-highlight">target audience</mark> — creative
+              language, attractive images, and a lot of{" "}
+              <em>experimenting</em>.”
+            </blockquote>
+            <aside className="who-card" aria-label="Quick profile">
+              <dl className="who-facts">
+                <div>
+                  <dt>FULL NAME</dt>
+                  <dd>{BIO.fullName}</dd>
+                </div>
+                <div>
+                  <dt>ALIAS</dt>
+                  <dd>Ruby ✦ (same meaning as my Vietnamese name)</dd>
+                </div>
+                <div>
+                  <dt>MAJOR</dt>
+                  <dd>Professional Communications</dd>
+                </div>
+                <div>
+                  <dt>SCHOOL</dt>
+                  <dd>RMIT University, 2023 – now</dd>
+                </div>
+              </dl>
+              <a className="who-link" href="#/about">
+                READ THE LONG VERSION ↗
+              </a>
+            </aside>
+          </div>
+        </div>
+      </section>
       <SelectedWork />
       <section
         className="journal-band"

@@ -197,7 +197,7 @@ export function Footer() {
             </ul>
           </div>
 
-          <div className="footer-col">
+          <div className="footer-col footer-colophon-col">
             <h2 className="footer-heading">COLOPHON</h2>
             <ul className="footer-colophon">
               <li>

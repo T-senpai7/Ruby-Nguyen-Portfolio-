@@ -611,15 +611,11 @@ figcaption {
   }
   .footer-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 32px 24px;
+    gap: 32px 20px;
   }
-  .footer-brand-col {
+  .footer-brand-col,
+  .footer-colophon-col {
     grid-column: 1 / -1;
-  }
-}
-@media (max-width: 520px) {
-  .footer-grid {
-    grid-template-columns: 1fr;
   }
 }
 @media (prefers-reduced-motion: reduce) {
