@@ -237,7 +237,6 @@
       rgba(148, 28, 57, 0.08) 0%,
       transparent 52%
     );
-  border-bottom: 1px solid var(--rule);
 }
 .who-bg {
   position: absolute;
@@ -328,7 +327,23 @@
 .who-inner {
   position: relative;
   z-index: 1;
-  padding-block: clamp(42px, 5vw, 72px);
+  padding-block: clamp(42px, 5vw, 72px) clamp(72px, 8vw, 118px);
+}
+.who-wave {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: clamp(44px, 6vw, 88px);
+  pointer-events: none;
+  z-index: 2;
+  overflow: hidden;
+}
+.who-wave svg {
+  display: block;
+  width: 108%;
+  height: 100%;
+  margin-left: -4%;
 }
 .who-header {
   display: flex;

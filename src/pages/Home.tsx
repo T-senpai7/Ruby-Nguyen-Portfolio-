@@ -263,18 +263,101 @@ export default function Home() {
         },
       );
 
-      // Who is Ruby section reveal & Y2K CD parallax
-      gsap.from(".who-header, .who-quote, .who-card", {
-        y: 26,
-        opacity: 0,
-        duration: 0.7,
-        stagger: 0.1,
-        ease: "power3.out",
-        clearProps: "transform",
+      // Who is Ruby section GSAP timeline + Y2K CD & wave parallax
+      const whoTl = gsap.timeline({
+        defaults: { ease: "power3.out" },
         scrollTrigger: {
           trigger: ".who-band",
-          start: "top 84%",
+          start: "top 82%",
           once: true,
+        },
+      });
+      whoTl
+        .from(".who-header", {
+          y: 16,
+          opacity: 0,
+          duration: 0.55,
+        })
+        .from(
+          ".who-sec",
+          {
+            scale: 0.85,
+            opacity: 0,
+            duration: 0.45,
+            clearProps: "transform",
+          },
+          "-=0.4",
+        )
+        .from(
+          ".who-title",
+          {
+            y: 28,
+            opacity: 0,
+            duration: 0.65,
+            clearProps: "transform",
+          },
+          "-=0.35",
+        )
+        .from(
+          ".who-quote",
+          {
+            y: 24,
+            opacity: 0,
+            duration: 0.65,
+            clearProps: "transform",
+          },
+          "-=0.4",
+        )
+        .from(
+          ".who-highlight",
+          {
+            opacity: 0.35,
+            duration: 0.45,
+          },
+          "-=0.3",
+        )
+        .from(
+          ".who-card",
+          {
+            y: 26,
+            opacity: 0,
+            duration: 0.7,
+            clearProps: "transform",
+          },
+          "-=0.55",
+        )
+        .from(
+          ".who-facts > div, .who-link",
+          {
+            y: 12,
+            opacity: 0,
+            duration: 0.45,
+            stagger: 0.06,
+            clearProps: "transform",
+          },
+          "-=0.4",
+        );
+
+      gsap.to(".who-cd-3", {
+        rotation: 18,
+        y: -14,
+        ease: "none",
+        scrollTrigger: {
+          trigger: ".who-band",
+          start: "top bottom",
+          end: "bottom top",
+          scrub: true,
+        },
+      });
+
+      gsap.to(".who-wave-back", {
+        xPercent: -4,
+        ease: "none",
+        scrollTrigger: {
+          trigger: ".who-band",
+          start: "top bottom",
+          end: "bottom top",
+          scrub: true,
         },
       });
 
@@ -482,6 +565,25 @@ export default function Home() {
               </a>
             </aside>
           </div>
+        </div>
+        <div className="who-wave" aria-hidden="true">
+          <svg
+            viewBox="0 0 1440 96"
+            preserveAspectRatio="none"
+            focusable="false"
+          >
+            <path
+              className="who-wave-back"
+              d="M0,48 C240,92 480,8 720,44 C960,80 1200,12 1440,52 L1440,96 L0,96 Z"
+              fill="rgba(148, 28, 57, 0.08)"
+            />
+            <path
+              d="M0,64 C280,18 520,94 820,46 C1060,8 1260,72 1440,36 L1440,96 L0,96 Z"
+              fill="var(--paper)"
+              stroke="rgba(148, 28, 57, 0.16)"
+              strokeWidth="1.5"
+            />
+          </svg>
         </div>
       </section>
       <SelectedWork />
