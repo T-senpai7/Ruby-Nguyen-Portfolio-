@@ -336,8 +336,8 @@ export default function Home() {
           },
         },
       );
-      // Loud CTA section reveal
-      gsap.from(".loud-cta-inner > *", {
+      // Loud CTA section reveal + CD spin
+      gsap.from(".loud-cta-copy > *", {
         y: 26,
         opacity: 0,
         duration: 0.65,
@@ -349,6 +349,26 @@ export default function Home() {
           start: "top 86%",
           once: true,
         },
+      });
+
+      gsap.from(".loud-cta-disc", {
+        scale: 0.84,
+        opacity: 0,
+        duration: 0.85,
+        ease: "power3.out",
+        clearProps: "transform",
+        scrollTrigger: {
+          trigger: ".loud-cta",
+          start: "top 86%",
+          once: true,
+        },
+      });
+
+      gsap.to(".cta-cd-spin", {
+        rotation: 360,
+        duration: 18,
+        repeat: -1,
+        ease: "none",
       });
     }, rootRef);
 
@@ -400,23 +420,51 @@ export default function Home() {
       </section>
       <section className="loud-cta" aria-labelledby="loud-cta-heading">
         <div className="frame loud-cta-inner">
-          <div className="loud-eyebrow">
-            <span className="loud-sec">SEC. 04</span>
-            <span>NO COLD EMAILS, JUST HI</span>
+          <div className="loud-cta-copy">
+            <div className="loud-eyebrow">
+              <span className="loud-sec">SEC. 04</span>
+              <span>NO COLD EMAILS, JUST HI</span>
+            </div>
+            <h2 className="loud-title" id="loud-cta-heading">
+              LET’S MAKE
+              <br />
+              <em>something</em> LOUD{" "}
+              <span className="loud-sparkle" aria-hidden="true">
+                ✦
+              </span>
+            </h2>
+            <div className="loud-actions">
+              <a className="loud-button" href={`mailto:${CONTACT.email}`}>
+                START THE CONVERSATION ↗
+              </a>
+              <span className="loud-badge">✦ REPLIES FAST ✦</span>
+            </div>
           </div>
-          <h2 className="loud-title" id="loud-cta-heading">
-            LET’S MAKE
-            <br />
-            <em>something</em> LOUD{" "}
-            <span className="loud-sparkle" aria-hidden="true">
-              ✦
-            </span>
-          </h2>
-          <div className="loud-actions">
-            <a className="loud-button" href={`mailto:${CONTACT.email}`}>
-              START THE CONVERSATION ↗
-            </a>
-            <span className="loud-badge">✦ REPLIES FAST ✦</span>
+          <div className="loud-cta-disc" aria-hidden="true">
+            <div className="cta-cd">
+              <div className="cta-cd-spin">
+                <svg
+                  className="cta-cd-svg"
+                  viewBox="0 0 200 200"
+                  width="200"
+                  height="200"
+                >
+                  <defs>
+                    <path
+                      id="cta-cd-ring"
+                      d="M 100,100 m -74,0 a 74,74 0 1,1 148,0 a 74,74 0 1,1 -148,0"
+                    />
+                  </defs>
+                  <text className="cta-cd-text">
+                    <textPath href="#cta-cd-ring" startOffset="0%">
+                      RUBY NGUYEN ✦ VOL. 01 ✦ MADE TO PLAY ✦
+                    </textPath>
+                  </text>
+                </svg>
+              </div>
+              <span className="cta-cd-sparkle cta-cd-sparkle-1">✦</span>
+              <span className="cta-cd-sparkle cta-cd-sparkle-2">✦</span>
+            </div>
           </div>
         </div>
       </section>
