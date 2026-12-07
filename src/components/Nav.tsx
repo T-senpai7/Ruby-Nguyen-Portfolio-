@@ -3,19 +3,12 @@ import { gsap, prefersReducedMotion, ScrollTrigger } from "../utils/gsap";
 
 export function RubyMark() {
   return (
-    <svg
+    <img
       className="ruby-mark"
-      viewBox="0 0 36 32"
+      src="./images/Logo/logo%203.png"
+      alt=""
       aria-hidden="true"
-      focusable="false"
-    >
-      <path fill="#a01e38" d="M7 2h22l7 9-18 20L0 11Z" />
-      <path fill="#e36a7a" d="m7 2 4 9H0Z" />
-      <path fill="#c63751" d="m7 2 11 1-7 8Z" />
-      <path fill="#f3a1a8" d="m18 3 7 8H11Z" />
-      <path fill="#6d122a" d="m29 2 7 9H25ZM0 11h11l7 20Z" />
-      <path fill="#b52a44" d="M11 11h14l-7 20Z" />
-    </svg>
+    />
   );
 }
 

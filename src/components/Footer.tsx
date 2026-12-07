@@ -134,7 +134,15 @@ export function Footer() {
           <div className="footer-col footer-brand-col">
             <p className="footer-eyebrow">VOL. 01 — THE LEARNING JOURNEY</p>
             <a className="footer-logo" href="#/">
-              Ruby <em>Nguyen</em>
+              <img
+                className="footer-mark"
+                src="./images/Logo/logo%204.png"
+                alt=""
+                aria-hidden="true"
+              />
+              <span>
+                Ruby <em>Nguyen</em>
+              </span>
               <span className="sparkle-pink" aria-hidden="true">
                 ✦
               </span>
