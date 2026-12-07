@@ -1,7 +1,96 @@
+import { useEffect, useRef } from "react";
 import { BIO, EDUCATION, IMAGES, PROJECTS, TOOLBOX } from "../data/content";
+import { gsap, prefersReducedMotion } from "../utils/gsap";
+
 export default function About() {
+  const rootRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const el = rootRef.current;
+    if (!el || prefersReducedMotion()) return;
+
+    const ctx = gsap.context(() => {
+      const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
+      tl.from(".bio-grid figure", {
+        y: 28,
+        opacity: 0,
+        duration: 0.8,
+        clearProps: "transform",
+      })
+        .from(
+          ".bio-grid .eyebrow",
+          {
+            y: 14,
+            opacity: 0,
+            duration: 0.5,
+          },
+          "-=0.55",
+        )
+        .from(
+          ".bio-grid .page-title",
+          {
+            y: 30,
+            opacity: 0,
+            duration: 0.7,
+            clearProps: "transform",
+          },
+          "-=0.4",
+        )
+        .from(
+          ".bio-grid > div > p:not(.eyebrow), .about-links",
+          {
+            y: 18,
+            opacity: 0,
+            duration: 0.55,
+            stagger: 0.08,
+            clearProps: "transform",
+          },
+          "-=0.45",
+        );
+
+      gsap.utils.toArray<HTMLElement>(".resume-section").forEach((section) => {
+        const heading = section.querySelector("h2");
+        const items = section.querySelectorAll(
+          ".profile-role, .school, .tool-row",
+        );
+
+        if (heading) {
+          gsap.from(heading, {
+            y: 22,
+            opacity: 0,
+            duration: 0.65,
+            ease: "power3.out",
+            scrollTrigger: {
+              trigger: section,
+              start: "top 86%",
+              once: true,
+            },
+          });
+        }
+
+        if (items.length > 0) {
+          gsap.from(items, {
+            y: 20,
+            opacity: 0,
+            duration: 0.6,
+            stagger: 0.08,
+            ease: "power3.out",
+            clearProps: "transform",
+            scrollTrigger: {
+              trigger: section,
+              start: "top 84%",
+              once: true,
+            },
+          });
+        }
+      });
+    }, rootRef);
+
+    return () => ctx.revert();
+  }, []);
+
   return (
-    <article className="frame inner-page about-page">
+    <article className="frame inner-page about-page" ref={rootRef}>
       <div className="bio-grid">
         <figure>
           <img src={IMAGES.portrait} alt="Ruby Nguyen" />

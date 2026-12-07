@@ -1,9 +1,49 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { RubyMark } from "../components/Nav";
 import { BIO, CONTACT } from "../data/content";
+import { gsap, prefersReducedMotion } from "../utils/gsap";
 
 export default function Contact() {
   const [message, setMessage] = useState("");
+  const rootRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const el = rootRef.current;
+    if (!el || prefersReducedMotion()) return;
+
+    const ctx = gsap.context(() => {
+      const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
+      tl.from(".correspondence .page-title", {
+        y: 26,
+        opacity: 0,
+        duration: 0.65,
+      })
+        .from(
+          ".contact-card",
+          {
+            y: 28,
+            opacity: 0,
+            duration: 0.7,
+            clearProps: "transform",
+          },
+          "-=0.4",
+        )
+        .from(
+          ".socials a",
+          {
+            y: 16,
+            opacity: 0,
+            duration: 0.5,
+            stagger: 0.08,
+            clearProps: "transform",
+          },
+          "-=0.35",
+        );
+    }, rootRef);
+
+    return () => ctx.revert();
+  }, []);
+
   async function copy() {
     try {
       await navigator.clipboard.writeText(CONTACT.email);
@@ -14,7 +54,7 @@ export default function Contact() {
   }
 
   return (
-    <div className="contact-page">
+    <div className="contact-page" ref={rootRef}>
       <section className="frame inner-page correspondence">
         <h1 className="page-title">
           Get in <em>touch</em>

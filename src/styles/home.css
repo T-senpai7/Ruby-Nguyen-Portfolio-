@@ -180,7 +180,7 @@
   height: 119%;
   transform: translateX(-50%);
   clip-path: url("#portrait-silhouette");
-  filter: grayscale(0.92) contrast(1.13) brightness(1.07);
+  filter: contrast(1.04) saturate(1.04);
 }
 .cover-portrait figcaption {
   position: absolute;
@@ -219,6 +219,14 @@
   object-fit: cover;
   opacity: 0;
 }
+.feature-plate img {
+  transition:
+    opacity 0.28s ease,
+    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.feature-plate:is(:hover, :focus-visible) .feature-image.current {
+  transform: scale(1.03);
+}
 .feature-image.current {
   opacity: 1;
 }
@@ -249,6 +257,10 @@
   padding: clamp(14px, 1.45vw, 24px) 0 clamp(14px, 1.45vw, 24px)
     clamp(14px, 1.6vw, 27px);
   border-top: 1px solid var(--rule);
+  transition: padding-left 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.feature-row.previewed {
+  padding-left: clamp(20px, 2vw, 34px);
 }
 .feature-row::before {
   position: absolute;
@@ -351,65 +363,12 @@
   transform: rotate(6deg);
 }
 
-@keyframes set-cover-type {
-  from {
-    transform: translate(0.045em, 0.045em);
-    text-shadow: -0.035em -0.012em #b85c70;
-  }
-  to {
-    transform: translate(0, 0);
-    text-shadow: 0 0 transparent;
-  }
-}
-@keyframes develop-print {
-  from {
-    opacity: 0.68;
-    transform: translateY(11px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-@keyframes disc-drift {
-  from {
-    transform: translateY(0) rotate(0);
-  }
-  to {
-    transform: translateY(22px) rotate(7deg);
-  }
-}
 @media (min-width: 761px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .cover-name em {
-    animation: set-cover-type 0.48s cubic-bezier(0.2, 0.8, 0.25, 1) both;
-  }
-  .reveal.in-view .reveal-photo {
-    animation: develop-print 0.42s cubic-bezier(0.2, 0.75, 0.25, 1) both;
-  }
-  .reveal:focus-within .reveal-photo {
-    animation: none;
-  }
-  .feature-image {
-    transition: opacity 0.19s linear;
-  }
   .feature-row::before {
-    transition: transform 0.17s ease;
-  }
-  .print-pair img {
-    transition: transform 0.22s ease;
+    transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
   }
   .print-pair:is(:hover, :focus-visible) .small-print {
-    transform: rotate(2deg) translateY(-3px);
-  }
-  @supports (animation-timeline: view()) {
-    .cover {
-      view-timeline-name: --cover-scroll;
-    }
-    .silver-disc {
-      animation: disc-drift 1s linear both;
-      animation-timeline: --cover-scroll;
-      animation-range: exit 0% exit 90%;
-    }
+    filter: brightness(1.03);
   }
 }
 @media (max-width: 940px) and (min-width: 761px) {

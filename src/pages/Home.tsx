@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   BIO,
   CONTACT,
@@ -8,6 +8,7 @@ import {
   PROJECTS,
 } from "../data/content";
 import { Reveal } from "../components/Reveal";
+import { gsap, prefersReducedMotion } from "../utils/gsap";
 
 function CoverPortrait() {
   return (
@@ -145,8 +146,203 @@ function SelectedWork() {
 export default function Home() {
   const post = POSTS[0];
   const journalLink = `#/blog/${post.slug}`;
+  const rootRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const el = rootRef.current;
+    if (!el || prefersReducedMotion()) return;
+
+    const ctx = gsap.context(() => {
+      // Cover Hero entrance timeline
+      const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
+      tl.from(".cover-heading .eyebrow", {
+        y: 16,
+        opacity: 0,
+        duration: 0.55,
+      })
+        .from(
+          ".cover-name > span",
+          {
+            y: 36,
+            opacity: 0,
+            duration: 0.7,
+            clearProps: "transform",
+          },
+          "-=0.35",
+        )
+        .from(
+          ".cover-name em",
+          {
+            y: 36,
+            opacity: 0,
+            duration: 0.75,
+            clearProps: "transform",
+          },
+          "-=0.52",
+        )
+        .from(
+          ".cover-intro p",
+          {
+            y: 18,
+            opacity: 0,
+            duration: 0.6,
+          },
+          "-=0.45",
+        )
+        .from(
+          ".cover-actions",
+          {
+            y: 16,
+            opacity: 0,
+            duration: 0.55,
+            clearProps: "transform",
+          },
+          "-=0.4",
+        )
+        .from(
+          ".silver-disc",
+          {
+            scale: 0.86,
+            rotation: -22,
+            opacity: 0,
+            duration: 0.9,
+            ease: "power2.out",
+          },
+          0.12,
+        )
+        .fromTo(
+          ".cover-photo",
+          { xPercent: -50, x: 0, y: 28, opacity: 0 },
+          {
+            xPercent: -50,
+            x: 0,
+            y: 0,
+            opacity: 1,
+            duration: 0.85,
+            ease: "power3.out",
+          },
+          0.18,
+        )
+        .from(
+          ".cover-portrait figcaption",
+          {
+            opacity: 0,
+            y: 14,
+            duration: 0.55,
+          },
+          "-=0.45",
+        );
+
+      // Cover ScrollTrigger parallax
+      gsap.to(".silver-disc", {
+        y: 36,
+        rotation: 18,
+        ease: "none",
+        scrollTrigger: {
+          trigger: ".cover",
+          start: "top top",
+          end: "bottom top",
+          scrub: true,
+        },
+      });
+
+      gsap.fromTo(
+        ".cover-photo",
+        { xPercent: -50, x: 0, y: 0 },
+        {
+          xPercent: -50,
+          x: 0,
+          y: -14,
+          ease: "none",
+          scrollTrigger: {
+            trigger: ".cover",
+            start: "top top",
+            end: "bottom top",
+            scrub: true,
+          },
+        },
+      );
+
+      // Selected Work reveals
+      gsap.from(".selected-work .section-line", {
+        y: 22,
+        opacity: 0,
+        duration: 0.65,
+        ease: "power3.out",
+        scrollTrigger: {
+          trigger: ".selected-work",
+          start: "top 86%",
+          once: true,
+        },
+      });
+
+      gsap.from(".feature-row", {
+        y: 22,
+        opacity: 0,
+        duration: 0.6,
+        stagger: 0.08,
+        ease: "power3.out",
+        clearProps: "transform",
+        scrollTrigger: {
+          trigger: ".feature-list",
+          start: "top 86%",
+          once: true,
+        },
+      });
+
+      // Journal Band reveals & opposing print parallax
+      gsap.from(".journal-teaser > *", {
+        y: 24,
+        opacity: 0,
+        duration: 0.65,
+        stagger: 0.09,
+        ease: "power3.out",
+        clearProps: "transform",
+        scrollTrigger: {
+          trigger: ".journal-band",
+          start: "top 84%",
+          once: true,
+        },
+      });
+
+      gsap.fromTo(
+        ".large-print",
+        { y: 12, rotation: -3 },
+        {
+          y: -16,
+          rotation: -6,
+          ease: "none",
+          scrollTrigger: {
+            trigger: ".journal-band",
+            start: "top bottom",
+            end: "bottom top",
+            scrub: true,
+          },
+        },
+      );
+
+      gsap.fromTo(
+        ".small-print",
+        { y: -10, rotation: 5 },
+        {
+          y: 18,
+          rotation: 9,
+          ease: "none",
+          scrollTrigger: {
+            trigger: ".journal-band",
+            start: "top bottom",
+            end: "bottom top",
+            scrub: true,
+          },
+        },
+      );
+    }, rootRef);
+
+    return () => ctx.revert();
+  }, []);
+
   return (
-    <>
+    <div ref={rootRef}>
       <Cover />
       <SelectedWork />
       <section
@@ -188,6 +384,6 @@ export default function Home() {
           </Reveal>
         </div>
       </section>
-    </>
+    </div>
   );
 }

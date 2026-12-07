@@ -8,6 +8,7 @@ import Projects, { ProjectDetail, readFilter } from "./pages/Projects";
 import { BlogIndex, BlogPost } from "./pages/Blog";
 import Contact from "./pages/Contact";
 import { POSTS, PROJECTS } from "./data/content";
+import { gsap, prefersReducedMotion, ScrollTrigger } from "./utils/gsap";
 
 export default function App() {
   const [path, search = ""] = useHashRoute().split("?");
@@ -36,6 +37,31 @@ export default function App() {
       previous.current = path;
     }
   }, [path, section, sectionTitle, project, post]);
+
+  useEffect(() => {
+    const raf = requestAnimationFrame(() => ScrollTrigger.refresh());
+    if (!main.current || prefersReducedMotion()) {
+      return () => cancelAnimationFrame(raf);
+    }
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        main.current,
+        { opacity: 0, y: 10 },
+        {
+          opacity: 1,
+          y: 0,
+          duration: 0.35,
+          ease: "power2.out",
+          clearProps: "transform",
+        },
+      );
+    }, main);
+
+    return () => {
+      cancelAnimationFrame(raf);
+      ctx.revert();
+    };
+  }, [path]);
   let page;
   if (!section) page = <Home />;
   else if (section === "projects" && !slug) page = <Projects filter={filter} />;

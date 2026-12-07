@@ -1,5 +1,7 @@
+import { useEffect, useRef } from "react";
 import { CATEGORIES, PROJECTS, type Project } from "../data/content";
 import { navigate } from "../hooks/useHashRoute";
+import { gsap, prefersReducedMotion } from "../utils/gsap";
 
 type Filter = (typeof CATEGORIES)[number];
 
@@ -18,8 +20,28 @@ export default function Projects({ filter }: { filter: Filter }) {
   const matches = PROJECTS.filter(
     (p) => filter === "All" || p.category === filter,
   );
+  const rootRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const el = rootRef.current;
+    if (!el || prefersReducedMotion()) return;
+
+    const ctx = gsap.context(() => {
+      gsap.from(".index-row", {
+        y: 20,
+        opacity: 0,
+        duration: 0.55,
+        stagger: 0.06,
+        ease: "power3.out",
+        clearProps: "transform",
+      });
+    }, rootRef);
+
+    return () => ctx.revert();
+  }, [filter]);
+
   return (
-    <section className="frame inner-page work-index">
+    <section className="frame inner-page work-index" ref={rootRef}>
       <h1 className="page-title">
         Project <em>index</em>
       </h1>
@@ -80,8 +102,71 @@ export function ProjectDetail({
   project: Project;
   filter: Filter;
 }) {
+  const rootRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const el = rootRef.current;
+    if (!el || prefersReducedMotion()) return;
+
+    const ctx = gsap.context(() => {
+      const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
+      tl.from(".case-summary > .eyebrow, .case-summary h1", {
+        y: 24,
+        opacity: 0,
+        duration: 0.65,
+        stagger: 0.08,
+      })
+        .from(
+          ".facts > div",
+          {
+            y: 14,
+            opacity: 0,
+            duration: 0.45,
+            stagger: 0.06,
+          },
+          "-=0.35",
+        )
+        .from(
+          ".case-summary .button",
+          {
+            y: 14,
+            opacity: 0,
+            duration: 0.45,
+            clearProps: "transform",
+          },
+          "-=0.25",
+        )
+        .from(
+          ".case-cover",
+          {
+            y: 26,
+            opacity: 0,
+            duration: 0.75,
+            clearProps: "transform",
+          },
+          0.15,
+        );
+
+      gsap.utils.toArray<HTMLElement>(".case-chapter").forEach((chapter) => {
+        gsap.from(chapter, {
+          y: 24,
+          opacity: 0,
+          duration: 0.65,
+          ease: "power3.out",
+          scrollTrigger: {
+            trigger: chapter,
+            start: "top 86%",
+            once: true,
+          },
+        });
+      });
+    }, rootRef);
+
+    return () => ctx.revert();
+  }, [project.slug]);
+
   return (
-    <article className="frame inner-page case-file">
+    <article className="frame inner-page case-file" ref={rootRef}>
       <a className="text-link" href={`#/projects${filterQuery(filter)}`}>
         Project index
       </a>

@@ -1,9 +1,39 @@
-import { useRef, useState, type KeyboardEvent } from "react";
+import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { POSTS, type Post } from "../data/content";
+import { gsap, prefersReducedMotion } from "../utils/gsap";
 
 export function BlogIndex() {
+  const rootRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const el = rootRef.current;
+    if (!el || prefersReducedMotion()) return;
+
+    const ctx = gsap.context(() => {
+      const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
+      tl.from(".journal-index > .eyebrow, .journal-index .page-title", {
+        y: 22,
+        opacity: 0,
+        duration: 0.65,
+        stagger: 0.08,
+      }).from(
+        ".journal-story",
+        {
+          y: 26,
+          opacity: 0,
+          duration: 0.7,
+          stagger: 0.1,
+          clearProps: "transform",
+        },
+        "-=0.35",
+      );
+    }, rootRef);
+
+    return () => ctx.revert();
+  }, []);
+
   return (
-    <section className="frame inner-page journal-index">
+    <section className="frame inner-page journal-index" ref={rootRef}>
       <p className="eyebrow">The Learning Journey</p>
       <h1 className="page-title">
         Field <em>journal</em>
@@ -131,8 +161,50 @@ function PhotoEssay({ photos }: { photos: Post["gallery"] }) {
 }
 
 export function BlogPost({ post }: { post: Post }) {
+  const rootRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const el = rootRef.current;
+    if (!el || prefersReducedMotion()) return;
+
+    const ctx = gsap.context(() => {
+      const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
+      tl.from(".reading header > *", {
+        y: 20,
+        opacity: 0,
+        duration: 0.6,
+        stagger: 0.07,
+      }).from(
+        ".reading-cover",
+        {
+          y: 26,
+          opacity: 0,
+          duration: 0.75,
+          clearProps: "transform",
+        },
+        "-=0.3",
+      );
+
+      gsap.from(".photo-essay button", {
+        y: 22,
+        opacity: 0,
+        duration: 0.55,
+        stagger: 0.05,
+        ease: "power3.out",
+        clearProps: "transform",
+        scrollTrigger: {
+          trigger: ".photo-essay",
+          start: "top 86%",
+          once: true,
+        },
+      });
+    }, rootRef);
+
+    return () => ctx.revert();
+  }, [post.slug]);
+
   return (
-    <article className="frame inner-page reading">
+    <article className="frame inner-page reading" ref={rootRef}>
       <a className="text-link" href="#/blog">
         Journal
       </a>

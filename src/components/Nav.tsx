@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { gsap, prefersReducedMotion, ScrollTrigger } from "../utils/gsap";
 
 export function RubyMark() {
   return (
@@ -29,6 +30,36 @@ export function Nav({ path }: { path: string }) {
   const [open, setOpen] = useState(false);
   const mast = useRef<HTMLElement>(null);
   const toggle = useRef<HTMLButtonElement>(null);
+  const progressRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const bar = progressRef.current;
+    if (!bar || prefersReducedMotion()) return;
+
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        bar,
+        { scaleX: 0 },
+        {
+          scaleX: 1,
+          ease: "none",
+          scrollTrigger: {
+            trigger: document.documentElement,
+            start: "top top",
+            end: "bottom bottom",
+            scrub: 0.15,
+            invalidateOnRefresh: true,
+          },
+        },
+      );
+    }, mast);
+
+    const raf = requestAnimationFrame(() => ScrollTrigger.refresh());
+    return () => {
+      cancelAnimationFrame(raf);
+      ctx.revert();
+    };
+  }, [path]);
 
   useEffect(() => {
     if (!open) return;
@@ -112,6 +143,7 @@ export function Nav({ path }: { path: string }) {
           <span aria-hidden="true" />
         </button>
       </div>
+      <div className="scroll-progress" ref={progressRef} aria-hidden="true" />
     </header>
   );
 }
