@@ -100,7 +100,10 @@ export function Nav({ path }: { path: string }) {
           onClick={() => setOpen(false)}
         >
           <RubyMark />
-          Ruby Nguyen
+          <span>Ruby Nguyen</span>
+          <span className="wordmark-tag" aria-hidden="true">
+            VOL. 01
+          </span>
         </a>
         <nav
           className={open ? "nav-links expanded" : "nav-links"}

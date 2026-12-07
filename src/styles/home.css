@@ -320,8 +320,27 @@
   display: none;
 }
 .journal-band {
+  position: relative;
   border-top: 1px solid var(--rule);
-  background: #efebe4;
+  background-color: #f2ece3;
+  background-image:
+    radial-gradient(
+      ellipse at 72% 48%,
+      rgba(242, 193, 199, 0.34) 0%,
+      transparent 55%
+    ),
+    radial-gradient(
+      ellipse at 14% 88%,
+      rgba(148, 28, 57, 0.08) 0%,
+      transparent 48%
+    ),
+    linear-gradient(to right, rgba(148, 28, 57, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 28, 57, 0.055) 1px, transparent 1px);
+  background-size:
+    100% 100%,
+    100% 100%,
+    40px 40px,
+    40px 40px;
   overflow: clip;
 }
 .home-journal {
@@ -368,7 +387,9 @@
   object-fit: cover;
   background: #fffdf8;
   border: 6px solid #fffdf8;
-  box-shadow: 0 2px 7px #371f112e;
+  box-shadow:
+    0 14px 32px rgba(55, 31, 17, 0.16),
+    0 2px 6px rgba(55, 31, 17, 0.1);
 }
 .large-print {
   height: 97%;
