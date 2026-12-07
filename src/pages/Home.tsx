@@ -1,0 +1,193 @@
+import { useState } from "react";
+import {
+  BIO,
+  CONTACT,
+  FEATURED_PROJECTS,
+  IMAGES,
+  POSTS,
+  PROJECTS,
+} from "../data/content";
+import { Reveal } from "../components/Reveal";
+
+function CoverPortrait() {
+  return (
+    <figure className="cover-portrait">
+      <svg
+        className="clip-defs"
+        width="0"
+        height="0"
+        aria-hidden="true"
+        focusable="false"
+      >
+        <defs>
+          <clipPath id="portrait-silhouette" clipPathUnits="objectBoundingBox">
+            {/* The path follows the outline in Ruby’s original 3:4 photograph. */}
+            <path
+              transform="scale(.0022779043 .0017094017)"
+              d="M234 81 C202 73 177 96 162 125 C148 150 144 178 148 211 C151 237 139 274 114 300 C100 303 77 306 62 316 C42 330 27 368 24 409 L50 419 C45 447 42 475 43 512 C44 545 39 559 41 585 L99 585 C96 572 99 553 103 533 C107 510 108 490 108 470 C111 486 112 504 116 520 C119 548 117 568 105 585 L315 585 C310 565 313 538 316 519 C321 496 331 473 337 448 C333 487 335 545 340 585 L393 585 C393 565 400 512 398 468 L395 431 L422 420 C422 389 415 363 398 341 C385 325 364 315 339 309 C329 285 320 266 320 238 C316 210 321 187 314 161 C310 141 299 117 282 98 C268 83 254 78 234 81 Z"
+            />
+          </clipPath>
+        </defs>
+      </svg>
+      <div className="disc-position" aria-hidden="true">
+        <div className="silver-disc" />
+      </div>
+      <img
+        className="cover-photo"
+        src={IMAGES.portrait}
+        width="1149"
+        height="1532"
+        alt="Ruby Nguyen"
+        fetchPriority="high"
+      />
+      <figcaption>{BIO.fullName}</figcaption>
+    </figure>
+  );
+}
+
+function Cover() {
+  return (
+    <section className="cover" aria-labelledby="cover-name">
+      <div className="frame cover-inner">
+        <div className="cover-heading">
+          <p className="eyebrow">The Learning Journey</p>
+          <h1 className="cover-name" id="cover-name">
+            <span>Ruby</span> <em>Nguyen</em>
+          </h1>
+        </div>
+        <div className="cover-intro">
+          <p>
+            <strong>Content creator</strong> working across radio, magazines and
+            live events. Studying Professional Communications at RMIT.
+          </p>
+          <div className="cover-actions">
+            <a className="button cover-button" href="#/projects">
+              Explore my work
+            </a>
+            <a className="text-link" href={`mailto:${CONTACT.email}`}>
+              Email Ruby
+            </a>
+          </div>
+        </div>
+        <CoverPortrait />
+      </div>
+    </section>
+  );
+}
+
+function SelectedWork() {
+  const [active, setActive] = useState(0);
+  const selected = FEATURED_PROJECTS[active];
+  if (!selected) return null;
+
+  return (
+    <section className="frame selected-work" aria-labelledby="selected-heading">
+      <div className="section-line">
+        <h2 id="selected-heading">
+          Selected <em>work</em>
+        </h2>
+        <a className="text-link archive-link" href="#/projects">
+          All {PROJECTS.length} projects
+        </a>
+      </div>
+      <div className="feature-spread">
+        <Reveal className="feature-preview">
+          <figure>
+            <a
+              className="feature-plate reveal-photo"
+              href={`#/projects/${selected.slug}`}
+              aria-label={`View ${selected.title}`}
+            >
+              {FEATURED_PROJECTS.map((project, index) => (
+                <img
+                  key={project.slug}
+                  className={`feature-image crop-${project.slug} ${active === index ? "current" : ""}`}
+                  src={project.img}
+                  alt=""
+                  loading="lazy"
+                />
+              ))}
+            </a>
+            <figcaption>{selected.homeCaption}</figcaption>
+          </figure>
+        </Reveal>
+        <ul className="feature-list">
+          {FEATURED_PROJECTS.map((project, index) => (
+            <li key={project.slug}>
+              <a
+                className={`feature-row ${active === index ? "previewed" : ""}`}
+                href={`#/projects/${project.slug}`}
+                onPointerEnter={(event) => {
+                  if (event.pointerType === "mouse") setActive(index);
+                }}
+                onFocus={() => setActive(index)}
+              >
+                <img
+                  className={`feature-thumb crop-${project.slug}`}
+                  alt=""
+                  src={project.img}
+                  loading="lazy"
+                />
+                <div className="feature-text">
+                  <span className="eyebrow">{project.category}</span>
+                  <h3>{project.title}</h3>
+                  <p>{project.role}</p>
+                </div>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
+export default function Home() {
+  const post = POSTS[0];
+  const journalLink = `#/blog/${post.slug}`;
+  return (
+    <>
+      <Cover />
+      <SelectedWork />
+      <section
+        className="journal-band"
+        aria-labelledby="journal-feature-heading"
+      >
+        <div className="frame home-journal">
+          <div className="journal-teaser">
+            <p className="eyebrow">Journal / Photo essay</p>
+            <h2 id="journal-feature-heading">
+              Dong Nai
+              <br />
+              <em>Children’s House</em>
+            </h2>
+            <p>{post.excerpt}</p>
+            <a className="text-link" href={journalLink}>
+              Read the photo essay
+            </a>
+          </div>
+          <Reveal className="journal-prints">
+            <a
+              className="reveal-photo print-pair"
+              href={journalLink}
+              aria-label={`Read ${post.title}`}
+            >
+              <img
+                className="large-print"
+                src={post.gallery[2].src}
+                alt={post.gallery[2].alt}
+                loading="lazy"
+              />
+              <img
+                className="small-print"
+                src={post.gallery[4].src}
+                alt={post.gallery[4].alt}
+                loading="lazy"
+              />
+            </a>
+          </Reveal>
+        </div>
+      </section>
+    </>
+  );
+}
