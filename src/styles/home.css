@@ -126,7 +126,22 @@
   aspect-ratio: 1;
   left: 40%;
   top: 48%;
+  z-index: 1;
   transform: translate(-50%, -50%) rotate(-13deg) scaleX(1.05);
+}
+.cover-r-logo {
+  position: absolute;
+  right: 4%;
+  top: 10%;
+  width: min(56%, 320px);
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  opacity: 0.72;
+  z-index: 2;
+  pointer-events: none;
+  transform: rotate(6deg);
 }
 .silver-disc {
   position: absolute;
@@ -200,6 +215,7 @@
   width: auto;
   max-width: none;
   height: 119%;
+  z-index: 3;
   transform: translateX(-50%);
   clip-path: url("#portrait-silhouette");
   filter: contrast(1.04) saturate(1.04);
@@ -208,6 +224,7 @@
   position: absolute;
   right: calc(-0.2 * var(--gutter));
   bottom: 24px;
+  z-index: 4;
   writing-mode: vertical-rl;
   color: #f2d5d6;
   font-size: 0.73rem;

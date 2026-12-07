@@ -34,6 +34,12 @@ function CoverPortrait() {
         <div className="silver-disc" />
       </div>
       <img
+        className="cover-r-logo"
+        src="./images/Logo/logo%203.png"
+        alt=""
+        aria-hidden="true"
+      />
+      <img
         className="cover-photo"
         src={IMAGES.portrait}
         width="1149"
@@ -210,6 +216,17 @@ export default function Home() {
           },
           0.12,
         )
+        .from(
+          ".cover-r-logo",
+          {
+            scale: 0.9,
+            y: 18,
+            opacity: 0,
+            duration: 0.85,
+            ease: "power2.out",
+          },
+          0.16,
+        )
         .fromTo(
           ".cover-photo",
           { xPercent: -50, x: 0, y: 28, opacity: 0 },
@@ -237,6 +254,18 @@ export default function Home() {
       gsap.to(".silver-disc", {
         y: 36,
         rotation: 18,
+        ease: "none",
+        scrollTrigger: {
+          trigger: ".cover",
+          start: "top top",
+          end: "bottom top",
+          scrub: true,
+        },
+      });
+
+      gsap.to(".cover-r-logo", {
+        y: -22,
+        rotation: 4,
         ease: "none",
         scrollTrigger: {
           trigger: ".cover",
